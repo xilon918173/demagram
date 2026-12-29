@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DemaGram</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:20px 16px;font-family:system-ui,sans-serif;color:#fff;text-align:center;background:radial-gradient(circle at 50% 20%,#127f7a,#021f27 75%)}
+h1{margin:0 0 4px}
+.card{margin:14px 0;padding:16px;border-radius:18px;background:#ffffff14;border:1px solid #5ffbe955;box-shadow:0 0 18px #2ff5e033}
+.big{font-size:36px;font-weight:700}
+#gift{font-size:80px}
+button{width:100%;padding:14px;border:0;border-radius:14px;font-size:17px;font-weight:700;background:#5ffbe9;color:#02333a}
+button:disabled{opacity:.5}
+small{opacity:.7}
+</style>
+</head>
+<body>
+<h1>🎁 DemaGram</h1>
+<small>Демо: звёзды здесь тестовые, не Telegram Stars</small>
+<div class="card">Баланс<div class="big">⭐ <span id="bal">0</span></div></div>
+<div class="card">
+  <div id="gift">🎁</div>
+  <p id="msg">Бесплатный кейс</p>
+  <button id="open">Открыть</button>
+</div>
+<div class="card">🎲 Кубик · скоро</div>
+<div class="card">🎯 Дартс · скоро</div>
+<script>
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+const btn = document.getElementById('open');
+let balance = 0;
+btn.onclick = () => {
+  const win = [1, 2, 3, 5, 10][Math.floor(Math.random() * 5)];
+  balance += win;
+  document.getElementById('bal').textContent = balance;
+  document.getElementById('gift').textContent = '✨';
+  document.getElementById('msg').textContent = 'Вам выпало ' + win + ' ⭐';
+  btn.textContent = 'Кейс открыт';
+  btn.disabled = true;
+};
+</script>
+</body>
+</html>
